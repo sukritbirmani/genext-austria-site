@@ -1,0 +1,125 @@
+---
+// Full-bleed world-map motif for the Europe & India hero backdrop.
+// Stylised (not geographically exact) landmasses over a dot grid, with an
+// animated great-circle arc Vienna → Delhi/Mumbai that draws once on load.
+---
+
+<div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+  <svg
+    viewBox="0 0 1200 620"
+    preserveAspectRatio="xMidYMid slice"
+    class="h-full w-full"
+    data-route-map
+  >
+    <defs>
+      <pattern id="hero-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="1" fill="#1c3a58" />
+      </pattern>
+      <linearGradient id="hero-arc" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#8aa5c0" />
+        <stop offset="55%" stop-color="#E8842C" />
+        <stop offset="100%" stop-color="#E8842C" />
+      </linearGradient>
+      <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E8842C" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#E8842C" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <rect width="1200" height="620" fill="url(#hero-dots)" opacity="0.5" />
+
+    <!-- Graticule sweeps for a subtle globe feel -->
+    <g fill="none" stroke="#234666" stroke-width="1" opacity="0.35">
+      <path d="M-20 470 Q 600 300 1220 430" />
+      <path d="M-20 400 Q 600 210 1220 340" />
+      <path d="M-20 330 Q 600 150 1220 250" />
+      <path d="M-20 250 Q 600 110 1220 180" />
+    </g>
+
+    <!-- Stylised landmasses (decorative) -->
+    <g fill="#12314c" opacity="0.9">
+      <!-- Europe / western Eurasia -->
+      <path
+        d="M300 150 q60 -40 150 -30 q70 8 120 -8 q60 -20 110 6 q40 20 96 12 q60 -8 96 20 q40 30 6 66 q-30 32 -96 30 q-70 -2 -120 22 q-52 24 -120 14 q-64 -8 -118 8 q-58 16 -104 -10 q-36 -22 -22 -62 q14 -46 -12 -66 q-24 -18 8 -22 z"
+      ></path>
+      <!-- Africa hint -->
+      <path
+        d="M470 350 q40 -8 66 14 q28 24 30 66 q2 44 -30 74 q-30 28 -66 8 q-30 -18 -30 -70 q0 -50 12 -78 q8 -18 18 -14 z"
+        opacity="0.7"
+      ></path>
+      <!-- South Asia / India peninsula -->
+      <path
+        d="M910 250 q60 -10 104 12 q40 20 40 58 q0 34 -34 46 q-16 40 -46 78 q-24 30 -44 -2 q-16 -26 -14 -64 q0 -30 -18 -52 q-24 -28 -10 -60 q10 -22 22 -24 z"
+        opacity="0.95"
+      ></path>
+      <!-- SE Asia / islands hint -->
+      <path
+        d="M1080 380 q34 -6 50 16 q14 22 -6 40 q-24 20 -52 8 q-22 -10 -18 -36 q4 -24 26 -28 z"
+        opacity="0.6"
+      ></path>
+    </g>
+
+    <!-- Route arc: Vienna (500,238) → Delhi/Mumbai (1006,360) -->
+    <path
+      class="route-arc"
+      d="M500 238 Q 760 90 1006 360"
+      fill="none"
+      stroke="url(#hero-arc)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    ></path>
+
+    <!-- Vienna node -->
+    <g>
+      <circle cx="500" cy="238" r="30" fill="url(#hero-glow)"></circle>
+      <circle cx="500" cy="238" r="7" fill="#F7F9FB" stroke="#0b2036" stroke-width="2"></circle>
+      <text x="500" y="212" text-anchor="middle" fill="#dce5ee" font-size="18" font-weight="600" font-family="Inter Variable, sans-serif">Vienna</text>
+      <text x="500" y="274" text-anchor="middle" fill="#8aa5c0" font-size="13" font-family="Inter Variable, sans-serif">Austria</text>
+    </g>
+
+    <!-- India node -->
+    <g>
+      <circle cx="1006" cy="360" r="30" fill="url(#hero-glow)"></circle>
+      <circle cx="1006" cy="360" r="7" fill="#E8842C" stroke="#0b2036" stroke-width="2"></circle>
+      <text x="1006" y="334" text-anchor="middle" fill="#dce5ee" font-size="18" font-weight="600" font-family="Inter Variable, sans-serif">Delhi · Mumbai</text>
+      <text x="1006" y="396" text-anchor="middle" fill="#8aa5c0" font-size="13" font-family="Inter Variable, sans-serif">India</text>
+    </g>
+
+    <!-- Plane marker -->
+    <g class="route-plane" transform="translate(752 108) rotate(30)">
+      <path
+        d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"
+        fill="#E8842C"
+        transform="scale(1.6) translate(-12 -12)"
+      ></path>
+    </g>
+  </svg>
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-route-map]').forEach((svg) => {
+    const arc = svg.querySelector('.route-arc');
+    const plane = svg.querySelector('.route-plane');
+    const draw = () => {
+      arc?.classList.add('is-drawn');
+      plane?.classList.add('is-drawn');
+    };
+    if (reduce || !('IntersectionObserver' in window)) {
+      draw();
+    } else {
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              draw();
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(svg);
+    }
+  });
+</script>

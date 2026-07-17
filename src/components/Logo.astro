@@ -1,0 +1,40 @@
+---
+// Official Genext logo (geNext wordmark + "Service with a Difference" tagline),
+// cropped from the client's PDF to a transparent PNG.
+// - variant "dark"  → for light backgrounds (header): logo placed directly.
+// - variant "light" → for dark backgrounds (footer): logo on a white plate so the
+//   grey wordmark keeps full contrast on navy.
+import { withBase } from '../i18n/ui';
+interface Props {
+  variant?: 'dark' | 'light';
+  class?: string;
+}
+const { variant = 'dark', class: className = '' } = Astro.props;
+const logoSrc = withBase('/images/genext-logo.png');
+---
+
+{
+  variant === 'light' ? (
+    <span class:list={['inline-flex h-10 items-center rounded-md bg-white px-3 py-1.5', className]}>
+      <img
+        src={logoSrc}
+        alt="Genext Logistics — Service with a Difference"
+        width="900"
+        height="241"
+        class="h-full w-auto"
+        decoding="async"
+      />
+    </span>
+  ) : (
+    <span class:list={['inline-flex h-9 items-center sm:h-11', className]}>
+      <img
+        src={logoSrc}
+        alt="Genext Logistics — Service with a Difference"
+        width="900"
+        height="241"
+        class="h-full w-auto"
+        decoding="async"
+      />
+    </span>
+  )
+}

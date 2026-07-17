@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  text: string;
+  buttonLabel: string;
+  buttonHref: string;
+}
+
+const { title, text, buttonLabel, buttonHref } = Astro.props;
+---
+
+<section class="bg-navy-800">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+    <div class="reveal flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-semibold text-white sm:text-3xl">{title}</h2>
+        <p class="mt-4 text-[17px] leading-relaxed text-navy-100">{text}</p>
+      </div>
+      <a
+        href={withBase(buttonHref)}
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded bg-saffron-500 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-saffron-600"
+      >
+        {buttonLabel}
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,358 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Kicker from '../../components/Kicker.astro';
+import Icon from '../../components/Icon.astro';
+import { withBase } from '../../i18n/ui';
+
+const title = 'Genext Logistics GmbH — Europa und Indien verlässlich verbinden';
+const description =
+  'Die Genext Logistics GmbH in Österreich ist die europäische Vertriebs- und Kundenplattform der Genext-Gruppe — lokale europäische Präsenz kombiniert mit bewährter Speditions- und Zollexpertise in Indien.';
+
+const credentials = [
+  { k: 'Europäische Basis', v: 'Österreich' },
+  { k: 'Konzern-Operations', v: 'Indien' },
+  { k: 'WCA-Registrierung', v: 'Nr. 68549' },
+  { k: 'JCTrans', v: 'ID 152967' },
+];
+
+const helpList = [
+  'Indien-bezogene Logistikprozesse zu vereinfachen',
+  'mit Lieferanten, Dienstleistern und operativen Teams in Indien zu koordinieren',
+  'Speditions- und Zollanforderungen zu steuern',
+  'die Kommunikation zwischen Europa und Indien zu verbessern',
+  'effiziente und verlässliche Supply-Chain-Lösungen zu identifizieren',
+  'langfristige Handelsbeziehungen mit Vertrauen aufzubauen',
+];
+
+const capabilities = [
+  {
+    icon: 'plane',
+    title: 'Luftfracht',
+    body: 'Schnelle und zuverlässige Luftfrachtlösungen für zeitkritische Sendungen zwischen Indien und Europa.',
+  },
+  {
+    icon: 'ship',
+    title: 'Seefracht',
+    body: 'Effiziente Seefrachtlösungen für Vollcontainer- und Projektladungen.',
+  },
+  {
+    icon: 'file-check',
+    title: 'Zollabwicklung',
+    body: 'Zollabfertigung und Dokumentationsunterstützung durch erfahrene indische Zollspezialisten.',
+  },
+  {
+    icon: 'users',
+    title: 'Lieferantenmanagement',
+    body: 'Koordination mit Lieferanten und lokalen Ansprechpartnern in Indien für mehr Transparenz, Verlässlichkeit und Umsetzungsqualität.',
+  },
+  {
+    icon: 'network',
+    title: 'Supply-Chain-Koordination',
+    body: 'Durchgängige Kommunikation und Koordination zwischen europäischen Kunden, indischen Operationen und Logistikpartnern.',
+  },
+] as const;
+
+const whyGenext = [
+  {
+    title: 'Europäischer Kundenbetreuung',
+    body: 'Ein lokaler Ansprechpartner für Unternehmen und Partner in Österreich und ganz Europa.',
+  },
+  {
+    title: 'Operativer Stärke in Indien',
+    body: 'Etablierte Speditions- und Zollexpertise durch die indischen Gruppengesellschaften von Genext.',
+  },
+  {
+    title: 'Praktischem Handelsverständnis',
+    body: 'Unterstützung nicht nur beim Transport, sondern auch bei Lieferantenkoordination, Dokumentation, Kommunikation und Umsetzung.',
+  },
+  {
+    title: 'Flexiblen Kooperationsmodellen',
+    body: 'Wir unterstützen Direktkunden ebenso wie Logistikunternehmen, die verlässliche Kapazitäten auf indischer Seite suchen.',
+  },
+];
+
+const industries = [
+  { name: 'Automotive', size: 'text-2xl sm:text-3xl' },
+  { name: 'Maschinenbau', size: 'text-lg sm:text-xl' },
+  { name: 'Industrieanlagen', size: 'text-xl sm:text-2xl' },
+  { name: 'Pharma', size: 'text-2xl sm:text-4xl' },
+  { name: 'Chemie', size: 'text-lg sm:text-xl' },
+  { name: 'Textil', size: 'text-xl sm:text-2xl' },
+  { name: 'Konsumgüter', size: 'text-lg sm:text-2xl' },
+  { name: 'Handel', size: 'text-xl sm:text-3xl' },
+  { name: 'Lebensmittel & Getränke', size: 'text-lg sm:text-xl' },
+  { name: 'Erneuerbare Energien', size: 'text-xl sm:text-2xl' },
+];
+---
+
+<BaseLayout title={title} description={description} lang="de" isHome={true}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-navy-900">
+    <img
+      src={withBase('/images/hero-port.jpg')}
+      alt="Luftaufnahme eines geschäftigen Containerhafens mit Kränen und gestapelten Frachtcontainern"
+      class="absolute inset-0 z-0 h-full w-full object-cover"
+      width="1800"
+      height="1200"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div
+      class="absolute inset-0 z-[1]"
+      style="background-image: linear-gradient(to right, rgba(7,21,39,0.94) 0%, rgba(7,21,39,0.80) 42%, rgba(11,32,54,0.45) 72%, rgba(11,32,54,0.20) 100%);"
+    >
+    </div>
+    <div class="relative z-10 mx-auto max-w-7xl px-5 pt-24 pb-40 sm:px-8 sm:pt-28 sm:pb-44 lg:pt-36 lg:pb-52">
+      <div class="max-w-3xl">
+        <Kicker text="Europäische Präsenz. Indische Expertise. Globale Reichweite." tone="dark" />
+        <h1 class="display mt-6 text-[2.75rem] text-white sm:text-6xl lg:text-[4.25rem]">
+          Europa und Indien verlässlich verbinden
+        </h1>
+        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-navy-100 sm:text-xl">
+          Wir helfen Unternehmen, ihr Indien-Geschäft zu stärken und auszubauen – durch lokale europäische Präsenz
+          kombiniert mit bewährter Logistik- und Zollexpertise in Indien.
+        </p>
+        <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-navy-200/90">
+          Die Genext Logistics GmbH in Österreich ist die europäische Vertriebs- und Kundenplattform der
+          Genext-Gruppe. Gestützt auf die operative Stärke der Genext Logistics Pvt. Ltd. und der Genext Customs Brokers
+          Pvt. Ltd. in Indien unterstützen wir Unternehmen dabei, ihre Indien-bezogenen Handels- und
+          Supply-Chain-Anforderungen sicher zu steuern.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={withBase('/contact/')}
+            class="inline-flex items-center justify-center gap-2 rounded bg-saffron-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-saffron-600"
+          >
+            Sprechen Sie mit unserem europäischen Team
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a
+            href={withBase('/trade-desk/')}
+            class="inline-flex items-center justify-center gap-2 rounded border border-white/25 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Unsere Indien-Kompetenzen entdecken
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credential strip -->
+  <div class="relative z-10 -mt-24 sm:-mt-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-navy-100 bg-navy-100 shadow-sm sm:grid-cols-4">
+        {
+          credentials.map((c) => (
+            <div class="bg-white px-6 py-5">
+              <dt class="text-[12px] font-semibold tracking-[0.14em] text-steel-500 uppercase">{c.k}</dt>
+              <dd class="mt-1 text-lg font-semibold text-navy-800">{c.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+
+  <!-- WER WIR SIND -->
+  <section class="overflow-x-clip bg-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:py-32">
+      <div class="reveal max-w-xl">
+        <Kicker text="Wer wir sind" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">
+          Ihr Partner für Handel und Logistik zwischen Indien und Europa
+        </h2>
+        <p class="mt-7 text-steel-600">
+          Genext vereint europäische Erreichbarkeit mit indischer Umsetzungsstärke. Von unserem Standort in Österreich
+          aus unterstützen wir Geschäftsentwicklung, Kundenkommunikation und kommerzielle Koordination in ganz Europa.
+          Unsere erfahrenen Teams in Indien bilden das operative Fundament für Spedition, Zollabwicklung,
+          Lieferantenkoordination und Supply-Chain-Unterstützung.
+        </p>
+        <p class="mt-4 text-steel-600">
+          Dieser integrierte Ansatz bietet unseren Kunden und Partnern einen zentralen Ansprechpartner in Europa und
+          verlässliche operative Kapazitäten in Indien.
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="aspect-[5/4] overflow-hidden rounded-lg border border-navy-100 lg:-mr-8 xl:-mr-16">
+          <img
+            src={withBase('/images/trade-desk.jpg')}
+            alt="Luftaufnahme eines Containerterminals mit farbig sortierten Frachtcontainern und markierten Fahrspuren"
+            width="1500"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAS WIR FÜR SIE ERREICHEN -->
+  <section class="bg-mist">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
+      <div class="reveal grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div class="max-w-md">
+          <Kicker text="Was wir für Sie erreichen" />
+          <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">Ihr Indien-Geschäft stärken</h2>
+          <p class="mt-6 text-steel-600">
+            Geschäfte mit Indien erfordern mehr als Transportkapazität: lokales Verständnis, verlässliche Koordination,
+            korrekte Dokumentation und vertrauenswürdige Umsetzung.
+          </p>
+          <p class="mt-4 font-medium text-navy-700">Genext unterstützt Unternehmen und Logistikpartner dabei:</p>
+        </div>
+        <ol class="lg:pt-2">
+          {
+            helpList.map((item, i) => (
+              <li class="flex items-baseline gap-5 border-t border-navy-100 py-5 first:border-t-0 lg:first:border-t">
+                <span class="ghost-num shrink-0 text-sm text-saffron-600 tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="text-lg text-navy-700">{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- KERNKOMPETENZEN -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+      <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <Kicker text="Unsere Kernkompetenzen" />
+          <h2 class="display mt-5 text-3xl sm:text-[2.6rem]">
+            Integrierte Kompetenzen für den Handel zwischen Indien und Europa
+          </h2>
+        </div>
+        <p class="max-w-sm text-steel-600 sm:text-right">
+          Über unsere Gruppengesellschaften und vertrauenswürdige Partner unterstützen wir ein breites Spektrum
+          Indien-bezogener Logistik- und Supply-Chain-Anforderungen.
+        </p>
+      </div>
+
+      <div class="reveal mt-12 grid gap-5 lg:grid-cols-6">
+        {
+          capabilities.map((cap, i) => (
+            <article
+              class:list={[
+                'group flex flex-col justify-between rounded-lg border border-navy-100 p-7 transition-colors hover:border-navy-300 hover:bg-mist',
+                i < 2 ? 'lg:col-span-3 lg:p-9' : 'lg:col-span-2',
+              ]}
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span class="text-navy-800 transition-transform duration-200 group-hover:-translate-y-0.5">
+                  <Icon name={cap.icon} class={i < 2 ? 'h-9 w-9' : 'h-7 w-7'} />
+                </span>
+                <span class="ghost-num text-2xl text-navy-100 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="mt-10">
+                <h3 class:list={['font-semibold text-navy-800', i < 2 ? 'text-2xl' : 'text-lg']}>{cap.title}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-steel-600">{cap.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- WARUM GENEXT -->
+  <section class="border-y border-navy-100 bg-mist">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-32">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <Kicker text="Warum Genext" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.6rem]">
+          Europäische Präsenz. Indische Expertise. Ein integrierter Partner.
+        </h2>
+        <p class="mt-6 max-w-md text-steel-600">
+          Genext ist nicht einfach ein weiterer Logistikdienstleister. Wir sind die Brücke zwischen Europa und Indien.
+          Unsere Stärke liegt in der Kombination aus:
+        </p>
+      </div>
+      <div>
+        {
+          whyGenext.map((item, i) => (
+            <article class="reveal grid grid-cols-[auto_1fr] gap-x-6 border-t border-navy-200 py-8 first:border-t-0 first:pt-0 lg:py-10">
+              <span class="ghost-num text-3xl text-navy-200 tabular-nums sm:text-4xl">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="text-xl font-semibold text-navy-800 sm:text-2xl">{item.title}</h3>
+                <p class="mt-3 max-w-xl text-steel-600">{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHEN -->
+  <section class="bg-navy-900">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
+      <div class="reveal max-w-2xl">
+        <Kicker text="Branchen" tone="dark" />
+        <h2 class="display mt-5 text-3xl text-white sm:text-[2.4rem]">
+          Wir unterstützen Schlüsselbranchen in Europa und Indien
+        </h2>
+        <p class="mt-6 text-navy-200">
+          Wir unterstützen Unternehmen und Partner in Branchen, in denen verlässliche Logistik und
+          Supply-Chain-Koordination zwischen Indien und Europa entscheidend sind.
+        </p>
+      </div>
+      <ul class="reveal mt-12 flex flex-wrap items-baseline gap-x-8 gap-y-5">
+        {
+          industries.map((ind) => (
+            <li class:list={['flex items-baseline gap-2.5 font-semibold text-navy-100', ind.size]}>
+              <span class="inline-block h-1.5 w-1.5 shrink-0 translate-y-[-0.15em] rounded-full bg-saffron-500" />
+              {ind.name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- VERLÄSSLICHE BRÜCKE -->
+  <section class="overflow-x-clip bg-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-32">
+      <div class="reveal order-2 lg:order-1">
+        <div class="aspect-[4/3] overflow-hidden rounded-lg border border-navy-100 lg:-ml-8 xl:-ml-16">
+          <img
+            src={withBase('/images/container-cranes.jpg')}
+            alt="Containerschiffe werden an einem Hafenterminal von Containerbrücken beladen"
+            width="1300"
+            height="867"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="reveal order-1 lg:order-2">
+        <Kicker text="Eine verlässliche Brücke zwischen zwei Märkten" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">Für Unternehmen, die Geschäfte mit Indien machen</h2>
+        <p class="mt-7 text-steel-600">
+          Ob Sie aus Indien importieren, nach Indien exportieren, bei indischen Lieferanten beschaffen oder Kunden mit
+          Indien-bezogenen Logistikanforderungen betreuen – Genext bietet die Expertise, Koordination und operative
+          Unterstützung, die grenzüberschreitenden Handel einfacher und verlässlicher machen.
+        </p>
+        <p class="statement mt-8 border-l-2 border-saffron-500 pl-6 text-2xl sm:text-[1.9rem]">
+          Unsere Aufgabe: Ihr Indien-Geschäft zu stärken und auszubauen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Wir unterstützen Ihr Indien–Europa-Geschäft."
+    text="Sprechen Sie mit unserem europäischen Team und erfahren Sie, wie Genext Ihre Handels-, Logistik- und Supply-Chain-Anforderungen zwischen Europa und Indien unterstützen kann."
+    buttonLabel="Kontakt aufnehmen"
+    buttonHref="/contact/"
+  />
+</BaseLayout>

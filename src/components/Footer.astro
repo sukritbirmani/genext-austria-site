@@ -1,0 +1,87 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { useTranslations, navLinks, withBase, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = 2026;
+---
+
+<footer class="border-t border-navy-800 bg-navy-900 text-navy-200">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand + tagline -->
+      <div class="lg:col-span-1">
+        <Logo variant="light" />
+        <p class="mt-4 max-w-xs text-[15px] leading-relaxed text-navy-300">
+          {t('footer.tagline')}
+        </p>
+      </div>
+
+      <!-- European office -->
+      <div>
+        <h2 class="text-[13px] font-semibold tracking-wider text-white uppercase">
+          {t('footer.austria.title')}
+        </h2>
+        <address class="mt-4 space-y-1 text-[15px] leading-relaxed text-navy-200 not-italic">
+          <p class="font-medium text-white">Genext Logistics GmbH</p>
+          <p>Austria</p>
+          <p class="placeholder-note text-navy-400">[Address — pending client input]</p>
+          <p>Managing Director: Philipp Liesnig</p>
+        </address>
+      </div>
+
+      <!-- India offices -->
+      <div>
+        <h2 class="text-[13px] font-semibold tracking-wider text-white uppercase">
+          {t('footer.india.title')}
+        </h2>
+        <address class="mt-4 space-y-1 text-[15px] leading-relaxed text-navy-200 not-italic">
+          <p class="font-medium text-white">Genext Logistics Pvt. Ltd.</p>
+          <p>New Delhi · Gurgaon · Chennai · Mumbai</p>
+          <p>Tel: +91-124-2979331/32</p>
+        </address>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h2 class="text-[13px] font-semibold tracking-wider text-white uppercase">
+          {t('footer.nav.title')}
+        </h2>
+        <ul class="mt-4 space-y-2 text-[15px]">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={withBase(link.href[lang])} class="text-navy-200 transition-colors hover:text-saffron-300">
+                  {t(link.key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Memberships -->
+    <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-navy-800 pt-6">
+      <span class="inline-flex items-center gap-2 text-[13px] font-semibold tracking-wide text-navy-200">
+        <Icon name="globe" class="h-4 w-4 text-saffron-500" />
+        {t('footer.memberships')}
+      </span>
+    </div>
+
+    <!-- Legal bar -->
+    <div class="mt-6 flex flex-col gap-3 border-t border-navy-800 pt-6 text-[13px] text-navy-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Genext Logistics GmbH. {t('footer.rights')}</p>
+      <nav class="flex gap-5" aria-label="Legal">
+        <a href={withBase('/impressum/')} class="transition-colors hover:text-saffron-300">{t('footer.legal.impressum')}</a>
+        <a href={withBase('/privacy/')} class="transition-colors hover:text-saffron-300">{t('footer.legal.privacy')}</a>
+      </nav>
+    </div>
+  </div>
+</footer>

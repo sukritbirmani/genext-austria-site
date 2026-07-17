@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Primary: deep navy #0F2A43 */
+  --color-navy-50: #eef3f8;
+  --color-navy-100: #dce5ee;
+  --color-navy-200: #b7c9db;
+  --color-navy-300: #8aa5c0;
+  --color-navy-400: #5b7ea0;
+  --color-navy-500: #3a5d80;
+  --color-navy-600: #234666;
+  --color-navy-700: #173653;
+  --color-navy-800: #0f2a43;
+  --color-navy-900: #0b2036;
+  --color-navy-950: #071527;
+
+  /* Steel gray for body text on light backgrounds */
+  --color-steel-400: #93a1ad;
+  --color-steel-500: #75838f;
+  --color-steel-600: #5b6b7a;
+  --color-steel-700: #45535f;
+
+  /* Off-white section background */
+  --color-mist: #f7f9fb;
+
+  /* Warm accent: saffron/amber #E8842C */
+  --color-saffron-50: #fdf3e7;
+  --color-saffron-100: #fbe4c9;
+  --color-saffron-300: #f3b878;
+  --color-saffron-500: #e8842c;
+  --color-saffron-600: #d06f1c;
+  --color-saffron-700: #ad5915;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-[17px] leading-[1.7] text-steel-600 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy-800;
+    text-wrap: balance;
+  }
+  /* Anchor targets clear the sticky header (and the in-page side nav on Trade Desk). */
+  :target,
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  /* Visible focus states for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-saffron-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Editorial display headline: tight leading + tracking, weight from Inter's axis. */
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.022em;
+    line-height: 0.98;
+    text-wrap: balance;
+    @apply text-navy-800;
+  }
+  /* Oversized structural numerals sit behind content — decorative, hidden from AT. */
+  .ghost-num {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+  /* Large pulled statement — one per page. */
+  .statement {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+    @apply text-navy-800;
+  }
+}
+
+@layer utilities {
+  /* Subtle placeholder styling so the client can spot pending [PLACEHOLDER] fields. */
+  .placeholder-note {
+    @apply text-steel-400 italic;
+  }
+
+  /* IntersectionObserver reveal: gentle fade + slide, max 300ms.
+     The hidden state is gated behind .js (added by an inline head script) so that
+     with JavaScript disabled the content is fully visible rather than stuck at
+     opacity:0. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
+    will-change: opacity, transform;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Route-arc dash animation for the Europe & India map motif (one-time on scroll). */
+  .route-arc {
+    stroke-dasharray: 4 6;
+    stroke-dashoffset: 220;
+    opacity: 0;
+  }
+  .route-arc.is-drawn {
+    animation: route-draw 2200ms ease-out forwards;
+  }
+  @keyframes route-draw {
+    0% {
+      stroke-dashoffset: 220;
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+  .route-plane {
+    opacity: 0;
+  }
+  .route-plane.is-drawn {
+    animation: route-plane-in 600ms ease-out 1600ms forwards;
+  }
+  @keyframes route-plane-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Approach page: vertical progress line that draws with scroll.
+     The fill height is set by JS via --draw (0–1). Without JS it stays full. */
+  .draw-fill {
+    height: 100%;
+    transform-origin: top;
+    transform: scaleY(var(--draw, 1));
+    transition: transform 90ms linear;
+  }
+}
+
+/* Respect users who prefer reduced motion: no reveal transforms, no map animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .js .reveal,
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .route-arc,
+  .route-arc.is-drawn {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .route-plane,
+  .route-plane.is-drawn {
+    animation: none;
+    opacity: 1;
+  }
+  .draw-fill {
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

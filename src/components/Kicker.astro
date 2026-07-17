@@ -1,0 +1,16 @@
+---
+// Small uppercase amber kicker label with a short leading rule.
+interface Props {
+  text: string;
+  tone?: 'light' | 'dark'; // dark = on navy backgrounds
+  class?: string;
+}
+const { text, tone = 'light', class: className = '' } = Astro.props;
+const color = tone === 'dark' ? 'text-saffron-300' : 'text-saffron-600';
+const rule = tone === 'dark' ? 'bg-saffron-300/70' : 'bg-saffron-500';
+---
+
+<p class:list={['flex items-center gap-3 text-[12px] font-semibold tracking-[0.2em] uppercase', color, className]}>
+  <span class:list={['h-px w-7', rule]}></span>
+  {text}
+</p>

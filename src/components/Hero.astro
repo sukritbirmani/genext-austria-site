@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../i18n/ui';
+
+interface Cta {
+  label: string;
+  href: string;
+  primary?: boolean;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  intro?: string;
+  image: string;
+  imageAlt: string;
+  ctas?: Cta[];
+  /** Hero is above the fold — its image should load eagerly with high priority. */
+  priority?: boolean;
+}
+
+const { eyebrow, title, subtitle, intro, image, imageAlt, ctas = [], priority = true } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-navy-900">
+  <!-- Background photo -->
+  <img
+    src={withBase(image)}
+    alt={imageAlt}
+    class="absolute inset-0 z-0 h-full w-full object-cover"
+    width="2000"
+    height="1334"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+  <!-- Navy overlay for text contrast: heavy on the left (behind the copy),
+       lighter on the right so the photography reads through. -->
+  <div
+    class="absolute inset-0 z-[1]"
+    style="background-image: linear-gradient(to right, rgba(11,32,54,0.90) 0%, rgba(11,32,54,0.72) 38%, rgba(11,32,54,0.35) 70%, rgba(11,32,54,0.15) 100%);"
+  >
+  </div>
+  <!-- Gentle bottom vignette to seat the section above the next block. -->
+  <div class="absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-navy-900/40 to-transparent"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:py-36">
+    <div class="max-w-3xl">
+      {
+        eyebrow && (
+          <p class="mb-5 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.18em] text-saffron-300 uppercase">
+            <span class="h-px w-8 bg-saffron-500" />
+            {eyebrow}
+          </p>
+        )
+      }
+      <h1 class="text-[2.5rem] leading-[1.1] font-bold text-white sm:text-5xl lg:text-[3.5rem]">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-navy-100 sm:text-xl">
+        {subtitle}
+      </p>
+      {intro && <p class="mt-5 max-w-2xl text-[17px] leading-relaxed text-navy-200">{intro}</p>}
+
+      {
+        ctas.length > 0 && (
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            {ctas.map((cta) => (
+              <a
+                href={withBase(cta.href)}
+                class:list={[
+                  'inline-flex items-center justify-center gap-2 rounded px-6 py-3 text-[15px] font-semibold transition-colors',
+                  cta.primary
+                    ? 'bg-saffron-500 text-white hover:bg-saffron-600'
+                    : 'border border-white/30 bg-white/5 text-white hover:bg-white/15',
+                ]}
+              >
+                {cta.label}
+                <Icon name="arrow-right" class="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

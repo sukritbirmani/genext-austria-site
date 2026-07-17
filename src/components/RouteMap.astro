@@ -1,0 +1,125 @@
+---
+// Stylised Europe → India route motif. A muted world-map silhouette sits behind
+// an animated dashed great-circle arc from Vienna to Delhi/Mumbai. The arc draws
+// itself once when scrolled into view (see .route-arc in global.css); under
+// prefers-reduced-motion it renders in its final, fully-drawn state.
+---
+
+<figure class="relative isolate overflow-hidden rounded-xl bg-navy-900 ring-1 ring-navy-800">
+  <svg
+    viewBox="0 0 800 380"
+    class="h-auto w-full"
+    role="img"
+    aria-label="Route map showing an air and sea trade connection from Vienna, Austria to Delhi and Mumbai in India"
+    data-route-map
+  >
+    <defs>
+      <pattern id="dotgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="1.1" fill="#1c3a58" />
+      </pattern>
+      <linearGradient id="arcstroke" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#5b7ea0" />
+        <stop offset="55%" stop-color="#E8842C" />
+        <stop offset="100%" stop-color="#E8842C" />
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E8842C" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#E8842C" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <rect width="800" height="380" fill="url(#dotgrid)" opacity="0.5" />
+
+    <!-- Simplified Europe–Asia landmass silhouette (decorative, not to scale) -->
+    <g fill="#12314c" stroke="#1f4666" opacity="0.9">
+      <path
+        d="M120 120 q30 -28 78 -20 q40 6 70 -6 q34 -14 62 4 q22 14 60 8 q40 -6 66 10 q30 18 20 44 q-12 30 -58 30 q-40 0 -70 16 q-30 16 -74 10 q-40 -6 -72 6 q-36 12 -66 -6 q-24 -16 -14 -46 q10 -32 -6 -46 q-14 -12 8 -14 z"
+        fill="#12314c"
+      ></path>
+      <path
+        d="M470 190 q34 -6 58 10 q26 18 58 14 q30 -4 40 20 q10 26 -22 40 q-34 14 -64 6 q-28 -8 -56 2 q-32 12 -46 -14 q-12 -24 12 -46 q16 -16 40 -18 q10 -2 20 -2 z"
+        fill="#0f2a43"
+        opacity="0.85"
+      ></path>
+    </g>
+
+    <!-- graticule sweeps for a subtle globe feel -->
+    <g fill="none" stroke="#234666" stroke-width="1" opacity="0.4">
+      <path d="M60 300 q340 -120 700 -40" />
+      <path d="M60 250 q340 -150 700 -70" />
+      <path d="M60 200 q340 -120 700 -30" />
+    </g>
+
+    <!-- The route arc: Vienna (185,150) → Delhi/Mumbai (610,230) -->
+    <path
+      class="route-arc"
+      d="M185 150 Q 400 40 610 230"
+      fill="none"
+      stroke="url(#arcstroke)"
+      stroke-width="3"
+      stroke-linecap="round"
+    ></path>
+
+    <!-- Vienna node -->
+    <g>
+      <circle cx="185" cy="150" r="22" fill="url(#glow)"></circle>
+      <circle cx="185" cy="150" r="6" fill="#F7F9FB" stroke="#0f2a43" stroke-width="2"></circle>
+      <text x="185" y="128" text-anchor="middle" fill="#dce5ee" font-size="15" font-weight="600" font-family="Inter Variable, sans-serif">
+        Vienna
+      </text>
+      <text x="185" y="180" text-anchor="middle" fill="#8aa5c0" font-size="12" font-family="Inter Variable, sans-serif">
+        Austria
+      </text>
+    </g>
+
+    <!-- India node -->
+    <g>
+      <circle cx="610" cy="230" r="22" fill="url(#glow)"></circle>
+      <circle cx="610" cy="230" r="6" fill="#E8842C" stroke="#0f2a43" stroke-width="2"></circle>
+      <text x="610" y="208" text-anchor="middle" fill="#dce5ee" font-size="15" font-weight="600" font-family="Inter Variable, sans-serif">
+        Delhi · Mumbai
+      </text>
+      <text x="610" y="260" text-anchor="middle" fill="#8aa5c0" font-size="12" font-family="Inter Variable, sans-serif">
+        India
+      </text>
+    </g>
+
+    <!-- Plane marker fades in near the arc after it draws -->
+    <g class="route-plane" transform="translate(392 63) rotate(28)">
+      <path
+        d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"
+        fill="#E8842C"
+        transform="scale(1.2) translate(-12 -12)"
+      ></path>
+    </g>
+  </svg>
+</figure>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = document.querySelector('[data-route-map]');
+  if (svg) {
+    const arc = svg.querySelector('.route-arc');
+    const plane = svg.querySelector('.route-plane');
+    const draw = () => {
+      arc?.classList.add('is-drawn');
+      plane?.classList.add('is-drawn');
+    };
+    if (reduce || !('IntersectionObserver' in window)) {
+      draw();
+    } else {
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              draw();
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+      io.observe(svg);
+    }
+  }
+</script>

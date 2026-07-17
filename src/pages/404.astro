@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../i18n/ui';
+
+const title = 'Page Not Found (404) | Genext Logistics GmbH';
+const description = 'The page you were looking for could not be found.';
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Europe & India', href: '/europe-india/' },
+  { label: 'Our Approach', href: '/approach/' },
+  { label: 'Trade Desk', href: '/trade-desk/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<BaseLayout title={title} description={description} lang="en">
+  <section class="bg-white">
+    <div class="mx-auto flex max-w-3xl flex-col items-center px-5 py-24 text-center sm:px-8 lg:py-32">
+      <p class="text-[13px] font-semibold tracking-[0.2em] text-saffron-600 uppercase">Error 404</p>
+      <h1 class="mt-4 text-4xl font-bold sm:text-5xl">Page not found</h1>
+      <p class="mt-5 max-w-xl text-steel-600">
+        The page you were looking for doesn’t exist or may have moved. Let us help you find your way back to our
+        India–Europe logistics services.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a
+          href={withBase('/')}
+          class="inline-flex items-center gap-2 rounded-md bg-saffron-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-saffron-600"
+        >
+          Back to Home
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href={withBase('/contact/')}
+          class="inline-flex items-center gap-2 rounded-md border border-navy-200 px-6 py-3 text-[15px] font-semibold text-navy-800 transition-colors hover:bg-navy-50"
+        >
+          Contact Us
+        </a>
+      </div>
+      <nav class="mt-12 w-full border-t border-navy-100 pt-8" aria-label="Site pages">
+        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
+          {
+            links.map((link) => (
+              <li>
+                <a href={withBase(link.href)} class="font-medium text-navy-700 hover:text-saffron-600">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>

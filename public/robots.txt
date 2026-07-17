@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://europe.genextlogistics.com/sitemap-index.xml

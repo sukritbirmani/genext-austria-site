@@ -1,0 +1,133 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { useTranslations, navLinks, withBase, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Compare against base-free paths: strip the configured base from the current
+// URL, then match against the raw navLink hrefs (which are also base-free).
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+let path = Astro.url.pathname;
+if (base && path.startsWith(base)) path = path.slice(base.length) || '/';
+const pathname = path.replace(/\/+$/, '') + '/';
+const isHome = pathname === '/' || pathname === '/de/';
+
+function isActive(href: string): boolean {
+  return pathname === href;
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-navy-100 bg-white/95 shadow-sm backdrop-blur-sm transition-shadow duration-300">
+  <div class="h-[3px] bg-gradient-to-r from-navy-800 via-navy-800 to-saffron-500"></div>
+  <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+    <a href={withBase(lang === 'de' ? '/de/' : '/')} class="shrink-0" aria-label="Genext Logistics GmbH — Home">
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+      {
+        navLinks.map((link) => (
+          <a
+            href={withBase(link.href[lang])}
+            aria-current={isActive(link.href[lang]) ? 'page' : undefined}
+            class:list={[
+              'relative py-1 text-[15px] font-medium transition-colors',
+              isActive(link.href[lang])
+                ? 'text-navy-800 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-saffron-500'
+                : 'text-steel-600 hover:text-navy-800',
+            ]}
+          >
+            {t(link.key)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-4">
+      {
+        isHome && (
+          <div class="flex items-center overflow-hidden rounded border border-navy-100 text-[13px] font-semibold">
+            <a
+              href={withBase('/')}
+              class:list={[
+                'px-2.5 py-1 transition-colors',
+                lang === 'en' ? 'bg-navy-800 text-white' : 'text-steel-600 hover:text-navy-800',
+              ]}
+              aria-current={lang === 'en' ? 'true' : undefined}
+            >
+              EN
+            </a>
+            <a
+              href={withBase('/de/')}
+              class:list={[
+                'px-2.5 py-1 transition-colors',
+                lang === 'de' ? 'bg-navy-800 text-white' : 'text-steel-600 hover:text-navy-800',
+              ]}
+              aria-current={lang === 'de' ? 'true' : undefined}
+            >
+              DE
+            </a>
+          </div>
+        )
+      }
+
+      <a
+        href={withBase(navLinks[4].href[lang])}
+        class="hidden rounded bg-saffron-500 px-4 py-2 text-[15px] font-semibold text-white transition-colors hover:bg-saffron-600 lg:inline-block"
+      >
+        {t('nav.cta')}
+      </a>
+
+      <button
+        id="nav-toggle"
+        type="button"
+        class="text-navy-800 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={t('nav.open')}
+      >
+        <Icon name="menu" class="h-7 w-7" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="hidden border-t border-navy-100 bg-white lg:hidden" aria-label="Mobile">
+    <div class="mx-auto max-w-7xl px-5 py-4 sm:px-8">
+      {
+        navLinks.map((link) => (
+          <a
+            href={withBase(link.href[lang])}
+            aria-current={isActive(link.href[lang]) ? 'page' : undefined}
+            class:list={[
+              'block border-b border-navy-50 py-3 text-base font-medium',
+              isActive(link.href[lang]) ? 'text-saffron-600' : 'text-navy-800',
+            ]}
+          >
+            {t(link.key)}
+          </a>
+        ))
+      }
+      <a
+        href={withBase(navLinks[4].href[lang])}
+        class="mt-4 block rounded bg-saffron-500 px-4 py-2.5 text-center text-base font-semibold text-white"
+      >
+        {t('nav.cta')}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

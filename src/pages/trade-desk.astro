@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Kicker from '../components/Kicker.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'India–Europe Trade Desk — Capabilities | Genext Logistics';
+const description =
+  'Freight forwarding, customs coordination, vendor management and supply chain support for companies and logistics partners doing business with India, from the Genext India–Europe Trade Desk.';
+
+const services = [
+  {
+    id: 'air-freight',
+    nav: 'Air Freight',
+    icon: 'plane',
+    title: 'Air Freight',
+    paras: [
+      'For time-sensitive shipments between India and Europe, Genext supports reliable air freight solutions through its operational capabilities and partner network.',
+      'We help coordinate shipment requirements, documentation, supplier communication and operational follow-up to ensure that urgent cargo is handled efficiently.',
+    ],
+    listLabel: 'Typical use cases',
+    list: [
+      'urgent shipments',
+      'high-value goods',
+      'samples and prototypes',
+      'time-critical spare parts',
+      'pharmaceutical and technical products',
+      'smaller cargo requiring faster transit',
+    ],
+  },
+  {
+    id: 'sea-freight',
+    nav: 'Sea Freight',
+    icon: 'ship',
+    title: 'Sea Freight',
+    paras: [
+      'Sea freight remains a key solution for regular India–Europe trade. Genext supports ocean freight requirements for companies and partners shipping goods between India and Europe.',
+      'We assist with coordination, cargo planning, documentation, container requirements and communication between suppliers, shippers, carriers and receiving parties.',
+    ],
+    listLabel: 'Typical use cases',
+    list: [
+      'full-container shipments',
+      'regular import flows from India',
+      'industrial goods',
+      'textiles and consumer goods',
+      'machinery and components',
+      'project-based cargo movements',
+    ],
+  },
+  {
+    id: 'customs-clearance',
+    nav: 'Customs',
+    icon: 'file-check',
+    title: 'Customs Clearance',
+    paras: [
+      'Customs procedures are a critical part of international trade. Through Genext Customs Brokers Pvt. Ltd. and experienced customs specialists in India, the Genext group supports customs-related processes, documentation and clearance coordination.',
+      'This helps companies and partners reduce avoidable delays and improve transparency in India-related shipments.',
+    ],
+    listLabel: 'Support may include',
+    list: [
+      'export documentation',
+      'customs clearance coordination',
+      'classification and documentation review',
+      'coordination with suppliers and authorities',
+      'practical guidance on shipment requirements',
+    ],
+  },
+  {
+    id: 'vendor-management',
+    nav: 'Vendor',
+    icon: 'users',
+    title: 'Vendor Management',
+    paras: [
+      'Doing business with India often requires close coordination with suppliers and vendors. Genext supports companies and logistics partners by assisting with local vendor communication, shipment readiness, documentation follow-up and operational coordination.',
+      'This is especially valuable when European companies need reliable local support in India but do not have their own operational team on the ground.',
+    ],
+    listLabel: 'Support may include',
+    list: [
+      'supplier coordination',
+      'shipment readiness follow-up',
+      'document collection',
+      'communication with local stakeholders',
+      'coordination between vendor, shipper and logistics teams',
+      'escalation support when timelines or documentation are delayed',
+    ],
+  },
+  {
+    id: 'supply-chain',
+    nav: 'Supply Chain',
+    icon: 'network',
+    title: 'Supply Chain Coordination',
+    paras: [
+      'Genext helps connect the different parts of the supply chain between Europe and India.',
+      'Our role is to improve communication, provide visibility, support operational follow-up and help ensure that the logistics process is aligned with the commercial requirements of the customer or partner.',
+      'This makes Genext particularly useful for companies and logistics providers that need an experienced India-side coordination partner.',
+    ],
+    listLabel: null,
+    list: null,
+  },
+] as const;
+---
+
+<BaseLayout title={title} description={description} lang="en">
+  <!-- ── HERO: services index intro, navy ─────────────────────────────────── -->
+  <section class="bg-navy-900">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
+      <div class="max-w-3xl">
+        <Kicker text="India–Europe Trade Desk" tone="dark" />
+        <h1 class="display mt-6 text-[2.5rem] text-white sm:text-5xl lg:text-6xl">India–Europe Trade Desk</h1>
+        <p class="mt-7 max-w-2xl text-lg leading-relaxed text-navy-100 sm:text-xl">
+          Freight forwarding, customs coordination, vendor management and supply chain support for companies and
+          logistics partners doing business with India.
+        </p>
+        <p class="mt-5 max-w-2xl text-navy-200/90">
+          Genext supports India-related trade through a combination of European customer engagement and Indian
+          operational capabilities. Our India–Europe Trade Desk is designed to support companies with practical
+          solutions for freight, customs, vendor coordination and supply chain communication.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES INDEX: sticky side nav + service panels ─────────────────── -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="lg:grid lg:grid-cols-[210px_1fr] lg:gap-14">
+        <!-- Sticky in-page nav (desktop) -->
+        <aside class="hidden lg:block">
+          <nav class="sticky top-28 py-16" aria-label="Services">
+            <p class="text-[12px] font-semibold tracking-[0.16em] text-steel-500 uppercase">Capabilities</p>
+            <ul class="mt-5 space-y-1">
+              {
+                services.map((s) => (
+                  <li>
+                    <a
+                      href={`#${s.id}`}
+                      data-spy={s.id}
+                      class="block border-l-2 border-navy-100 py-1.5 pl-4 text-[15px] font-medium text-steel-600 transition-colors hover:text-navy-800"
+                    >
+                      {s.nav}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Mobile in-page nav: horizontal scroll strip -->
+        <nav class="-mx-5 mb-2 overflow-x-auto border-b border-navy-100 px-5 py-3 lg:hidden" aria-label="Services">
+          <ul class="flex gap-2 whitespace-nowrap">
+            {
+              services.map((s) => (
+                <li>
+                  <a
+                    href={`#${s.id}`}
+                    class="inline-block rounded-full border border-navy-100 bg-mist px-4 py-1.5 text-[14px] font-medium text-navy-700"
+                  >
+                    {s.nav}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <!-- Service panels, alternating white / off-white -->
+        <div class="divide-y divide-navy-100">
+          {
+            services.map((sec, i) => (
+              <article
+                id={sec.id}
+                class:list={[
+                  'reveal scroll-mt-24 px-0 py-14 lg:py-20',
+                  i % 2 === 1 && 'lg:-mx-8 lg:rounded-lg lg:bg-mist lg:px-8',
+                ]}
+              >
+                <div class="flex items-center gap-4">
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-navy-800 text-white">
+                    <Icon name={sec.icon} class="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p class="text-[12px] font-semibold tracking-[0.16em] text-saffron-600 uppercase">
+                      Capability {String(i + 1).padStart(2, '0')}
+                    </p>
+                    <h2 class="text-2xl font-semibold text-navy-800 sm:text-3xl">{sec.title}</h2>
+                  </div>
+                </div>
+                <div class="mt-6 max-w-3xl">
+                  {sec.paras.map((p) => (
+                    <p class="mt-4 text-steel-600 first:mt-0">{p}</p>
+                  ))}
+                </div>
+                {sec.list && (
+                  <div class="mt-7 max-w-3xl">
+                    <p class="text-[13px] font-semibold text-navy-700">{sec.listLabel}</p>
+                    <ul class="mt-3 flex flex-wrap gap-2.5">
+                      {sec.list.map((item) => (
+                        <li class="rounded-full border border-navy-200 bg-white px-4 py-1.5 text-[14px] font-medium text-navy-700">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Cooperation models: navy inverse ─────────────────────────────────── -->
+  <section class="bg-navy-900">
+    <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+      <div class="reveal grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <Kicker text="For Companies and Logistics Partners" tone="dark" />
+          <h2 class="display mt-5 text-3xl text-white sm:text-[2.4rem]">
+            Flexible Support for Different Cooperation Models
+          </h2>
+        </div>
+        <div class="max-w-2xl">
+          <p class="text-navy-100">
+            Genext can support direct customers as well as logistics companies looking for reliable India-side
+            capabilities.
+          </p>
+          <p class="mt-4 text-navy-200">
+            Depending on the cooperation model, Genext can act as a visible India–Europe partner or support in the
+            background as an operational execution partner. This flexibility allows companies and logistics partners to
+            strengthen their India-related business without unnecessary complexity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Use our India expertise to strengthen your business."
+    text="Whether you need freight support, customs coordination, vendor management or India-side operational execution, Genext is ready to support your India–Europe business."
+    buttonLabel="Contact Our Trade Desk"
+    buttonHref="/contact/"
+  />
+
+  <script>
+    // Scrollspy: highlight the side-nav link for the service in view.
+    const links = Array.from(document.querySelectorAll('[data-spy]')) as HTMLAnchorElement[];
+    const active = 'border-saffron-500 text-navy-800';
+    const setActive = (id: string) => {
+      links.forEach((l) => {
+        const on = l.dataset.spy === id;
+        l.classList.toggle('border-saffron-500', on);
+        l.classList.toggle('text-navy-800', on);
+        l.classList.toggle('border-navy-100', !on);
+      });
+    };
+    if (links.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) setActive((e.target as HTMLElement).id);
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px', threshold: 0 },
+      );
+      document.querySelectorAll('article[id]').forEach((el) => io.observe(el));
+    }
+  </script>
+</BaseLayout>

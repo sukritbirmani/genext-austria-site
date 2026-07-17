@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Kicker from '../components/Kicker.astro';
+import WorldMapHero from '../components/WorldMapHero.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../i18n/ui';
+
+const title = 'Europe & India — A Strong Bridge Between Two Markets | Genext Logistics';
+const description =
+  'From our European base in Austria, Genext connects European business opportunities with the freight forwarding, customs and vendor coordination strength of the Genext group in India.';
+---
+
+<BaseLayout title={title} description={description} lang="en">
+  <!-- ── HERO: map-driven ─────────────────────────────────────────────────── -->
+  <section class="relative overflow-hidden bg-navy-900">
+    <WorldMapHero />
+    <div
+      class="absolute inset-0 z-[1]"
+      style="background-image: linear-gradient(to right, rgba(7,21,39,0.97) 0%, rgba(7,21,39,0.90) 40%, rgba(11,32,54,0.42) 75%, rgba(11,32,54,0.10) 100%);"
+    >
+    </div>
+    <div class="relative z-10 mx-auto max-w-7xl px-5 py-28 sm:px-8 lg:py-36">
+      <div class="max-w-2xl">
+        <Kicker text="Europe & India" tone="dark" />
+        <h1 class="display mt-6 text-[2.5rem] text-white sm:text-5xl lg:text-6xl">
+          Europe and India. Two Markets. One Trusted Bridge.
+        </h1>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-navy-100 sm:text-xl">
+          Genext connects European business opportunities with Indian logistics expertise, helping companies and
+          partners manage cross-border trade with confidence.
+        </p>
+        <a
+          href={withBase('/contact/')}
+          class="mt-9 inline-flex items-center gap-2 rounded bg-saffron-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-saffron-600"
+        >
+          Contact Us
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO: narrow editorial column ───────────────────────────────────── -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-[68ch] px-5 py-20 sm:px-8 lg:py-24">
+      <div class="reveal">
+        <p class="text-xl leading-relaxed text-navy-700">
+          Europe and India are becoming increasingly important trade partners. For companies doing business between
+          these two markets, success depends on reliable communication, local understanding, efficient logistics and
+          trusted execution.
+        </p>
+        <p class="mt-5 text-steel-600">
+          Genext Logistics GmbH in Austria was established to support this connection. From our European base, we help
+          companies and logistics partners access the operational strength, freight forwarding experience, customs
+          expertise and vendor coordination capabilities of the Genext group in India.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 1 – European Base: mirrored half with "AT" watermark ─────── -->
+  <section class="relative overflow-hidden border-t border-navy-100 bg-mist">
+    <span class="ghost-num pointer-events-none absolute -top-8 right-2 text-[16rem] leading-none font-black text-navy-900/[0.04] select-none sm:text-[22rem]">AT</span>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-28">
+      <div class="reveal">
+        <div class="aspect-[4/3] overflow-hidden rounded-lg border border-navy-100">
+          <img
+            src={withBase('/images/vienna.jpg')}
+            alt="Vienna skyline at dusk with St. Stephen's Cathedral rising above the city rooftops"
+            width="1400"
+            height="932"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="reveal">
+        <Kicker text="Our European Base" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">European Presence from Austria</h2>
+        <p class="mt-6 text-steel-600">
+          Austria gives Genext a professional and accessible European presence. Located in the heart of Europe, Austria
+          provides strong connectivity to Central Europe, Germany, Italy, Eastern Europe and other key European markets.
+        </p>
+        <p class="mt-4 text-steel-600">
+          Through Genext Logistics GmbH, customers and partners in Europe have a local point of contact for commercial
+          communication, business development and coordination. This makes cooperation easier, faster and more
+          transparent.
+        </p>
+        <p class="mt-4 text-steel-600">
+          Our European presence helps bridge the distance between European decision-makers and operational execution in
+          India.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 2 – Indian Strength: flipped mirror with "IN" watermark ──── -->
+  <section class="relative overflow-hidden border-t border-navy-100 bg-white">
+    <span class="ghost-num pointer-events-none absolute -top-8 left-2 text-[16rem] leading-none font-black text-navy-900/[0.04] select-none sm:text-[22rem]">IN</span>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-28">
+      <div class="reveal order-2 lg:order-1">
+        <Kicker text="Our Indian Strength" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">Operational Strength in India</h2>
+        <p class="mt-6 text-steel-600">
+          India is the operational foundation of the Genext group. With established logistics and customs capabilities
+          in India, Genext supports companies and partners with practical expertise in freight forwarding, customs
+          clearance, supplier coordination and shipment execution.
+        </p>
+        <p class="mt-4 text-steel-600">
+          Our India-based teams understand the local market, documentation requirements, operational processes, vendor
+          environment and logistics infrastructure. This local strength is essential for reliable India-related trade
+          and supply chain management.
+        </p>
+      </div>
+      <div class="reveal order-1 lg:order-2">
+        <div class="aspect-[4/3] overflow-hidden rounded-lg border border-navy-100">
+          <img
+            src={withBase('/images/warehouse.jpg')}
+            alt="Long warehouse aisle lined with high racking and palletised goods"
+            width="1050"
+            height="1400"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3 – Why India Matters: navy inverse ──────────────────────── -->
+  <section class="bg-navy-900">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
+      <div class="reveal grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <Kicker text="Why India Matters" tone="dark" />
+          <h2 class="display mt-5 text-3xl text-white sm:text-[2.4rem]">
+            India as a Growing Trade and Sourcing Market
+          </h2>
+        </div>
+        <div class="max-w-2xl">
+          <p class="text-navy-100">
+            India is one of the most dynamic markets for manufacturing, sourcing, engineering, pharmaceuticals,
+            automotive components, textiles, consumer goods and industrial products.
+          </p>
+          <p class="mt-4 text-navy-200">
+            For European companies, India offers significant opportunities — but also complexity. Successful cooperation
+            with India requires local know-how, clear communication, reliable logistics processes and trusted partners
+            on the ground.
+          </p>
+          <p class="mt-4 text-navy-200">
+            Genext helps companies reduce this complexity by providing coordination, operational support and practical
+            experience in India-related trade.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4 – Why Genext Exists: statement ─────────────────────────── -->
+  <section class="bg-white">
+    <div class="mx-auto max-w-[72ch] px-5 py-24 sm:px-8 lg:py-28">
+      <div class="reveal">
+        <Kicker text="Why Genext Exists" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">Making India–Europe Trade Simpler</h2>
+        <p class="mt-7 text-steel-600">Genext Europe exists to make trade between Europe and India easier to manage.</p>
+        <p class="mt-4 text-steel-600">
+          We support companies that import from India, export to India, source from Indian suppliers or need reliable
+          coordination with Indian vendors. We also support logistics partners that require dependable India-side
+          capabilities for their own customers.
+        </p>
+        <p class="statement mt-8 border-l-2 border-saffron-500 pl-6 text-2xl sm:text-[1.9rem]">
+          Our mission is simple: to combine European accessibility with Indian operational expertise.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 5 – Our Role: narrow editorial ───────────────────────────── -->
+  <section class="border-t border-navy-100 bg-mist">
+    <div class="mx-auto max-w-[68ch] px-5 py-20 sm:px-8 lg:py-24">
+      <div class="reveal">
+        <Kicker text="Our Role" />
+        <h2 class="display mt-5 text-3xl sm:text-[2.4rem]">One Connection Across Two Markets</h2>
+        <p class="mt-7 text-steel-600">
+          Genext acts as a bridge between European customers, logistics partners and Indian operations.
+        </p>
+        <p class="mt-4 text-steel-600">
+          We help coordinate communication, clarify requirements, support logistics planning, connect the right teams
+          and ensure that business opportunities are translated into practical execution.
+        </p>
+        <p class="mt-4 text-steel-600">
+          With Genext, companies and partners gain more than a service provider. They gain a trusted India–Europe
+          coordination partner.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Looking to strengthen your business with India?"
+    text="Speak with our European team and explore how Genext can support your India-related logistics, trade and supply chain requirements."
+    buttonLabel="Contact Us"
+    buttonHref="/contact/"
+  />
+</BaseLayout>

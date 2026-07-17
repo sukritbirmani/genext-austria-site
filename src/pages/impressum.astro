@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Impressum | Genext Logistics GmbH';
+const description =
+  'Impressum und Offenlegung der Genext Logistics GmbH gemäß §5 ECG, §14 UGB und §25 MedienG.';
+
+// NOTE: Legal fields marked [PLACEHOLDER] must be supplied by the client before
+// launch. An Impressum is legally required in Austria (§5 ECG, §14 UGB) and
+// incomplete or missing details can result in fines.
+---
+
+<BaseLayout title={title} description={description} lang="en">
+  <div class="bg-navy-800">
+    <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-20">
+      <h1 class="text-3xl font-bold text-white sm:text-4xl">Impressum</h1>
+      <p class="mt-3 text-navy-100">
+        Informationspflicht laut §5 ECG, §14 UGB, §63 GewO und Offenlegungspflicht laut §25 MedienG.
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-white">
+    <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 lg:py-16">
+      <div class="space-y-10 text-steel-600">
+        <p class="rounded-md border border-saffron-100 bg-saffron-50 px-4 py-3 text-[14px] text-navy-700">
+          <strong>Hinweis:</strong> Die mit <span class="placeholder-note">[PLACEHOLDER]</span> gekennzeichneten Felder sind
+          vor der Veröffentlichung durch die Genext Logistics GmbH zu ergänzen. Ein vollständiges Impressum ist in Österreich
+          gesetzlich verpflichtend.
+        </p>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Medieninhaber und Diensteanbieter</h2>
+          <div class="mt-4 space-y-1">
+            <p class="font-medium text-navy-800">Genext Logistics GmbH</p>
+            <p>Rechtsform: Gesellschaft mit beschränkter Haftung (GmbH)</p>
+            <p>Unternehmensgegenstand: Spedition und Logistikdienstleistungen</p>
+            <p>Firmensitz: <span class="placeholder-note">[PLACEHOLDER — Firmensitz / Gemeinde]</span></p>
+            <p>Anschrift: <span class="placeholder-note">[PLACEHOLDER — Straße, PLZ, Ort, Österreich]</span></p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Firmenbuch und Registrierung</h2>
+          <div class="mt-4 space-y-1">
+            <p>Firmenbuchnummer: <span class="placeholder-note">[PLACEHOLDER — FN xxxxxx x]</span></p>
+            <p>Firmenbuchgericht: <span class="placeholder-note">[PLACEHOLDER — z. B. Landesgericht …]</span></p>
+            <p>UID-Nummer (VAT): <span class="placeholder-note">[PLACEHOLDER — ATUxxxxxxxx]</span></p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Vertretungsbefugtes Organ</h2>
+          <div class="mt-4 space-y-1">
+            <p>Geschäftsführer: Philipp Liesnig</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Kontakt</h2>
+          <div class="mt-4 space-y-1">
+            <p>Telefon: <span class="placeholder-note">[PLACEHOLDER]</span></p>
+            <p>E-Mail: <span class="placeholder-note">[PLACEHOLDER — pending email ID setup]</span></p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Kammer- und Berufsrecht</h2>
+          <div class="mt-4 space-y-1">
+            <p>Mitgliedschaft: Wirtschaftskammer Österreich (WKO)</p>
+            <p>
+              Zuständige Kammer: <span class="placeholder-note">[PLACEHOLDER — z. B. Wirtschaftskammer …, Fachgruppe …]</span>
+            </p>
+            <p>Berufsrecht: Gewerbeordnung (GewO), <a class="text-navy-700 underline decoration-navy-200 underline-offset-2 hover:text-saffron-600" href="https://www.ris.bka.gv.at" rel="noopener noreferrer" target="_blank">www.ris.bka.gv.at</a></p>
+            <p>Aufsichtsbehörde: <span class="placeholder-note">[PLACEHOLDER — zuständige Bezirksverwaltungsbehörde]</span></p>
+            <p>Verleihungsstaat: Österreich</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Verbraucherstreitbeilegung / Online-Streitbeilegung</h2>
+          <p class="mt-4">
+            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+            <a
+              class="text-navy-700 underline decoration-navy-200 underline-offset-2 hover:text-saffron-600"
+              href="https://ec.europa.eu/consumers/odr"
+              rel="noopener noreferrer"
+              target="_blank">https://ec.europa.eu/consumers/odr</a
+            >. Unsere E-Mail-Adresse finden Sie oben im Impressum.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Haftung für Inhalte dieser Website</h2>
+          <p class="mt-4">
+            Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
+            und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Als Diensteanbieter sind wir gemäß
+            §§ 6 bis 10 ECG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-navy-800">Urheberrecht</h2>
+          <p class="mt-4">
+            Die auf dieser Website veröffentlichten Inhalte unterliegen dem österreichischen Urheberrecht. Die
+            Vervielfältigung, Bearbeitung oder Verbreitung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen
+            schriftlichen Zustimmung der Genext Logistics GmbH.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
